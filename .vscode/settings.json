@@ -1,0 +1,8 @@
+{
+  // Tell the IDE's CSS linter to ignore Tailwind directives (@tailwind, @apply, @layer, @config)
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+
+  // Tailwind IntelliSense config
+  "tailwindCSS.experimental.configFile": "tailwind.config.js"
+}

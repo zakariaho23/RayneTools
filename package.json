@@ -1,0 +1,37 @@
+{
+  "name": "raynetools",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "High-speed Adobe After Effects workflow automation CEP extension",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:panel && npm run build:extendscript",
+    "build:panel": "vite build",
+    "build:extendscript": "node scripts/build-extendscript.js",
+    "package": "npm run build && node scripts/package-release.js",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "test": "npm run test:host && npm run test:panel",
+    "test:host": "node tests/flow-host.test.cjs",
+    "test:panel": "node tests/flow-panel.test.cjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.2",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

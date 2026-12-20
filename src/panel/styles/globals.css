@@ -1,0 +1,496 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   RayneTools — Design tokens
+   A single source of truth for colour, radius, elevation and motion.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* Surfaces (RGB channels so Tailwind opacity modifiers keep working) */
+    --rt-canvas: 17 18 22;        /* #111216 */
+    --rt-surface: 23 25 31;       /* #17191F */
+    --rt-raised: 29 32 40;        /* #1D2028 */
+    --rt-hover: 37 41 52;         /* #252934 */
+    --rt-inset: 12 13 17;
+
+    /* Lines */
+    --rt-line: 42 46 56;          /* #2A2E38 */
+    --rt-line-soft: 34 37 46;
+
+    /* Type */
+    --rt-ink: 241 242 245;        /* #F1F2F5 */
+    --rt-ink-2: 150 155 168;      /* #969BA8 */
+    --rt-ink-3: 105 111 124;      /* #696F7C */
+
+    /* Accent + semantic */
+    --rt-accent: 139 124 255;     /* #8B7CFF */
+    --rt-accent-bright: 168 157 255;
+    --rt-accent-deep: 108 92 232;
+    --rt-success: 76 195 138;
+    --rt-warning: 226 176 74;
+    --rt-danger: 229 100 106;
+    --rt-info: 107 166 255;
+
+    /* Geometry */
+    --rt-r-card: 9px;
+    --rt-r-control: 7px;
+    --rt-r-chip: 5px;
+
+    /* Elevation */
+    --rt-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    --rt-shadow-pop: 0 18px 48px -12px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.055);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: rgb(var(--rt-canvas));
+    color: rgb(var(--rt-ink));
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgb(var(--rt-accent) / 0.34);
+    color: #fff;
+  }
+}
+
+/* ==========================================================================
+   Scrollbars
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Hide number-input spinners — compact, custom controls */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ==========================================================================
+   Structural primitives
+   ========================================================================== */
+
+.rt-header {
+  background: linear-gradient(180deg, rgb(26 28 35) 0%, rgb(var(--rt-canvas)) 100%);
+  border-bottom: 1px solid rgb(var(--rt-line) / 0.7);
+}
+
+.rt-dock {
+  background: linear-gradient(180deg, rgb(var(--rt-canvas)) 0%, rgb(20 21 26) 100%);
+  border-top: 1px solid rgb(var(--rt-line) / 0.65);
+}
+
+/* Layered so utility classes (e.g. `absolute`, `shadow-*`, `rounded-*`)
+   can override these defaults without `!important`. */
+@layer components {
+  .rt-card {
+    position: relative;
+    background-color: rgb(var(--rt-surface));
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.022) 0%,
+      rgba(255, 255, 255, 0) 55%
+    );
+    border: 1px solid rgb(var(--rt-line) / 0.72);
+    border-radius: var(--rt-r-card);
+    box-shadow: var(--rt-shadow-card);
+  }
+
+  .rt-card-interactive {
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+  .rt-card-interactive:hover {
+    border-color: rgb(var(--rt-line));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  }
+}
+
+.rt-inset {
+  background: rgb(var(--rt-inset) / 0.72);
+  border: 1px solid rgb(var(--rt-line) / 0.55);
+  border-radius: var(--rt-r-control);
+}
+
+.rt-divider {
+  height: 1px;
+  background: rgb(var(--rt-line) / 0.62);
+}
+
+/* ==========================================================================
+   Typography helpers
+   ========================================================================== */
+
+.rt-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--rt-ink-2));
+  padding: 0 2px;
+}
+
+.rt-brand {
+  font-family: "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.rt-version {
+  align-items: center;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: var(--rt-r-chip);
+  border: 1px solid rgb(var(--rt-line) / 0.9);
+  background: rgb(var(--rt-raised) / 0.7);
+  color: rgb(var(--rt-ink-3));
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 8.5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.rt-mono {
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Controls
+   ========================================================================== */
+
+/* Kept in the components layer so sizing/padding utilities can override it. */
+@layer components {
+  .rt-input {
+    width: 100%;
+    height: 28px;
+    min-width: 0;
+    padding: 0 8px;
+    border-radius: var(--rt-r-control);
+    border: 1px solid rgb(var(--rt-line) / 0.8);
+    background: rgb(var(--rt-inset) / 0.62);
+    color: rgb(var(--rt-ink));
+    font-size: 11px;
+    transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  }
+  .rt-input::placeholder {
+    color: rgb(var(--rt-ink-3));
+  }
+  .rt-input:hover {
+    border-color: rgb(var(--rt-line));
+  }
+  .rt-input:focus {
+    outline: none;
+    border-color: rgb(var(--rt-accent) / 0.65);
+    background: rgb(var(--rt-inset) / 0.9);
+    box-shadow: 0 0 0 3px rgb(var(--rt-accent) / 0.11);
+  }
+}
+
+.rt-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: var(--rt-r-control);
+  border: 1px solid rgb(var(--rt-line) / 0.75);
+  background: rgb(var(--rt-raised) / 0.55);
+  color: rgb(var(--rt-ink-2));
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease,
+    transform 90ms ease;
+}
+.rt-icon-btn:hover {
+  color: rgb(var(--rt-ink));
+  background: rgb(var(--rt-hover) / 0.8);
+  border-color: rgb(var(--rt-line));
+}
+.rt-icon-btn:active {
+  transform: translateY(0.5px);
+}
+.rt-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(var(--rt-accent) / 0.22);
+  border-color: rgb(var(--rt-accent) / 0.55);
+}
+.rt-icon-btn[data-active="true"] {
+  color: rgb(var(--rt-accent-bright));
+  background: rgb(var(--rt-accent) / 0.12);
+  border-color: rgb(var(--rt-accent) / 0.4);
+}
+
+.rt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--rt-r-chip);
+  border: 1px solid rgb(var(--rt-line) / 0.7);
+  background: rgb(var(--rt-inset) / 0.55);
+  color: rgb(var(--rt-ink-2));
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.rt-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid rgb(var(--rt-line) / 0.9);
+  background: rgb(var(--rt-inset) / 0.7);
+  color: rgb(var(--rt-ink-3));
+  font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 8.5px;
+  line-height: 1;
+}
+
+.rt-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 30px;
+  height: 17px;
+  flex: 0 0 auto;
+  padding: 0;
+  border-radius: 99px;
+  border: 1px solid rgb(var(--rt-line));
+  background: rgb(var(--rt-inset) / 0.9);
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.rt-switch[data-on="true"] {
+  background: rgb(var(--rt-accent));
+  border-color: rgb(var(--rt-accent-bright) / 0.7);
+  box-shadow: 0 0 10px rgb(var(--rt-accent) / 0.25);
+}
+.rt-switch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(var(--rt-accent) / 0.22);
+}
+.rt-switch-thumb {
+  position: absolute;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 99px;
+  background: rgb(var(--rt-ink-2));
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+}
+.rt-switch[data-on="true"] .rt-switch-thumb {
+  transform: translateX(13px);
+  background: #fff;
+}
+
+/* Compact range input used by the Flow preview */
+.rt-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+.rt-range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 99px;
+  background: rgb(var(--rt-line) / 0.9);
+}
+.rt-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 99px;
+  border: 1px solid rgb(var(--rt-accent) / 0.9);
+  background: rgb(var(--rt-accent-bright));
+  box-shadow: 0 0 8px rgb(var(--rt-accent) / 0.45);
+}
+.rt-range:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(var(--rt-accent) / 0.18);
+  border-radius: 99px;
+}
+.rt-range:disabled {
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.rt-nav-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 0 6px;
+  border-radius: var(--rt-r-control);
+  color: rgb(var(--rt-ink-3));
+  transition: color 120ms ease, background-color 120ms ease;
+}
+.rt-nav-item:hover {
+  color: rgb(var(--rt-ink-2));
+  background: rgb(var(--rt-hover) / 0.42);
+}
+.rt-nav-item:active {
+  transform: translateY(0.5px);
+}
+.rt-nav-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(var(--rt-accent) / 0.35);
+}
+.rt-nav-item[data-active="true"] {
+  color: rgb(var(--rt-accent-bright));
+  background: linear-gradient(180deg, rgb(var(--rt-accent) / 0.14), rgb(var(--rt-accent) / 0.06));
+}
+.rt-nav-item[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  transform: translateX(-50%);
+  border-radius: 0 0 2px 2px;
+  background: rgb(var(--rt-accent-bright));
+  box-shadow: 0 0 8px rgb(var(--rt-accent) / 0.7);
+}
+.rt-nav-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@keyframes rt-slide-right {
+  from { opacity: 0; transform: translateX(9px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes rt-slide-left {
+  from { opacity: 0; transform: translateX(-9px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes rt-pop {
+  from { opacity: 0; transform: translateY(-5px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rt-toast-in {
+  from { opacity: 0; transform: translateY(7px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rt-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes rt-toast-timer {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+.rt-tab-right { animation: rt-slide-right 160ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rt-tab-left  { animation: rt-slide-left 160ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rt-pop       { animation: rt-pop 150ms cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: top right; }
+.rt-toast     { animation: rt-toast-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rt-fade      { animation: rt-fade 160ms ease both; }
+
+.rt-toast-timer {
+  transform-origin: left center;
+  animation: rt-toast-timer 3.8s linear forwards;
+}
+
+/* ==========================================================================
+   Accessibility — reduced motion
+   ========================================================================== */
+
+.rt-reduce-motion *,
+.rt-reduce-motion *::before,
+.rt-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
